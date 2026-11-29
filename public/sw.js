@@ -1,3 +1,10 @@
+// Shared origin: https://isaack.dev also serves other apps (e.g. /physics/), and they share caches and storage with us.
+// - manifest.webmanifest "id" stays an explicit path, "/LabelLoom/". Never "./" or "/": the id resolves against the origin.
+// - Cache names and localStorage / IndexedDB names start with 'labelloom'.
+// - Never delete caches or keys this app did not create: no caches.keys() "delete all but mine" cleanup, no localStorage.clear().
+// - Never the global caches.match(); look only in caches.open('labelloom-app').
+// - Do not widen the service worker scope to '/'.
+//
 // Keeps a copy of the app so it opens offline and as an installed app.
 // The copy is replaced only when the page asks for it (the update bar in src/pwa.tsx), never by a deploy alone.
 const CACHE = 'labelloom-app';

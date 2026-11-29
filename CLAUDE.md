@@ -1,5 +1,15 @@
 # LabelLoom
 
+## 같은 origin의 다른 앱
+
+https://isaack.dev/LabelLoom/ 은 같은 origin(https://isaack.dev)에 다른 PWA(예: /physics/)와 함께 있다. 캐시와 저장소를 같이 쓰므로 다음을 지킨다. [public/sw.js](public/sw.js) 맨 위에도 같은 내용이 있다.
+
+- [public/manifest.webmanifest](public/manifest.webmanifest)의 `id`는 항상 명시적인 경로 `"/LabelLoom/"`. `"./"`나 `"/"`는 쓰지 않는다(id는 origin 기준으로 풀려서 루트가 된다).
+- 캐시 이름과 localStorage·IndexedDB 이름은 항상 `labelloom`으로 시작한다(`labelloom-app`, `labelloom.*`, DB `labelloom`).
+- 이 앱이 만들지 않은 캐시·키는 지우지 않는다. `caches.keys()`로 "내 것 빼고 전부 삭제"하는 정리 코드, `localStorage.clear()` 금지.
+- 전역 `caches.match()`로 모든 캐시를 뒤지지 않는다. `caches.open('labelloom-app')` 안에서만 찾는다.
+- 서비스 워커 scope를 `'/'`로 넓히지 않는다.
+
 ## 릴리즈
 
 "릴리즈해줘", "v0.1.3 내줘"처럼 릴리즈를 요청받으면 아래 순서를 끝까지 알아서 진행한다. 푸시까지 승인된 것으로 본다.

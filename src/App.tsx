@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { BUILD_DETAIL, BUILD_LABEL } from './build';
 import { t } from './i18n';
 import { registerFonts } from './io/fonts';
+import { keepStorage } from './io/persist';
 import { addSnapshot, AUTO_SNAPSHOT_MS, forgetFileHandle, isProjectFile, loadAutosave, openProjectFile, pushRecent, readProjectFile, saveAutosave, saveProjectFile } from './io/project';
 import { useRemoteSync } from './io/remote';
 import { decodeShare, readShareHash } from './io/share';
@@ -105,7 +106,10 @@ export default function App({ initial, onQuick }: { initial?: Project; onQuick: 
   /* ---------- autosave ---------- */
   useEffect(() => {
     if (!ready) return;
-    const t = setTimeout(() => void saveAutosave(project), 800);
+    const t = setTimeout(() => {
+      if (useStore.getState().past.length) keepStorage(); // the user changed something, not just the load
+      void saveAutosave(project);
+    }, 800);
     return () => clearTimeout(t);
   }, [project, ready]);
 

@@ -817,6 +817,7 @@ export const de: Record<Msg, string> = {
   "프리셋": "Voreinstellungen",
   "사용자 정의": "Benutzerdefiniert",
   "내 프리셋으로 저장": "Als eigene Voreinstellung speichern",
+  "브라우저에서 이 사이트의 데이터를 지우거나 앱을 삭제할 때 데이터도 함께 지우면, 저장한 내 프리셋과 내 컴포넌트도 사라집니다. 중요한 것은 내보내 두세요.": "Wenn Sie die Daten dieser Website im Browser löschen oder beim Entfernen der App auch die Daten löschen, gehen Ihre gespeicherten Voreinstellungen und Komponenten verloren. Exportieren Sie die wichtigen.",
   "프리셋 가져오기": "Voreinstellungen importieren",
   "가로/세로 바꾸기": "Breite und Höhe tauschen",
   "방향 바꾸기": "Papier drehen",

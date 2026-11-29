@@ -815,6 +815,7 @@ export const en = {
   "프리셋": "Presets",
   "사용자 정의": "Custom",
   "내 프리셋으로 저장": "Save as my preset",
+  "브라우저에서 이 사이트의 데이터를 지우거나 앱을 삭제할 때 데이터도 함께 지우면, 저장한 내 프리셋과 내 컴포넌트도 사라집니다. 중요한 것은 내보내 두세요.": "Clearing this site's data in your browser, or choosing to delete data when you remove the app, also removes your saved presets and components. Export the ones that matter.",
   "프리셋 가져오기": "Import presets",
   "가로/세로 바꾸기": "Swap width and height",
   "방향 바꾸기": "Rotate paper",

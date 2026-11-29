@@ -1,4 +1,5 @@
 import { m, type Msg } from '../i18n';
+import { keepStorage } from '../io/persist';
 import type { Paper } from './types';
 
 const A4 = { width: 210, height: 297 };
@@ -127,5 +128,6 @@ export function loadUserPresets(): Paper[] {
   try { return JSON.parse(localStorage.getItem(PRESET_KEY) || '[]'); } catch { return []; }
 }
 export function saveUserPresets(list: Paper[]) {
+  keepStorage();
   try { localStorage.setItem(PRESET_KEY, JSON.stringify(list)); } catch { /* storage unavailable */ }
 }

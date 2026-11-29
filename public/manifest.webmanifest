@@ -3,7 +3,7 @@
   "short_name": "LabelLoom",
   "description": "라벨·명찰·바코드를 디자인하고 엑셀 명단으로 대량 인쇄",
   "lang": "ko",
-  "id": "./",
+  "id": "/LabelLoom/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

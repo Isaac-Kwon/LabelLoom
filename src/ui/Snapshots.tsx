@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { locale, t } from '../i18n';
+import { keepStorage } from '../io/persist';
 import { addSnapshot, deleteSnapshot, loadSnapshots, type Snapshot } from '../io/project';
 import { migrateProject } from '../model/defaults';
 import type { Project } from '../model/types';
@@ -16,6 +17,7 @@ export function SnapshotsDialog({ onLoad }: { onLoad: (p: Project, name?: string
   const reload = () => loadSnapshots().then(setList);
   useEffect(() => { void reload(); }, []);
   const save = async () => {
+    keepStorage();
     await addSnapshot(project, name.trim() || project.name, false);
     setName('');
     notify(t('지금 상태를 버전 기록에 저장했습니다.'));

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { readAsDataURL, pickFile } from '../io/project';
 import { download } from '../io/export';
-import { t, tn, tx } from '../i18n';
+import { keepStorage } from '../io/persist';
+import { m, t, tn, tx } from '../i18n';
 import { typeLabel, uid } from '../model/defaults';
 import { centerGrid, loadUserPresets, PAPER_PRESETS, saveUserPresets } from '../model/presets';
 import type { LabelObject, Paper } from '../model/types';
@@ -88,8 +89,10 @@ function Layers() {
 
 interface Component { id: string; name: string; objects: LabelObject[] }
 const COMP_KEY = 'labelloom.components';
+/** Under both export buttons: these live only in this browser's storage. */
+const KEEP_NOTE = m('브라우저에서 이 사이트의 데이터를 지우거나 앱을 삭제할 때 데이터도 함께 지우면, 저장한 내 프리셋과 내 컴포넌트도 사라집니다. 중요한 것은 내보내 두세요.');
 const loadComps = (): Component[] => { try { return JSON.parse(localStorage.getItem(COMP_KEY) || '[]'); } catch { return []; } };
-const saveComps = (c: Component[]) => { try { localStorage.setItem(COMP_KEY, JSON.stringify(c)); } catch { useStore.getState().notify(t('저장 공간이 부족합니다.')); } };
+const saveComps = (c: Component[]) => { keepStorage(); try { localStorage.setItem(COMP_KEY, JSON.stringify(c)); } catch { useStore.getState().notify(t('저장 공간이 부족합니다.')); } };
 
 function Components() {
   const [comps, setComps] = useState(loadComps);
@@ -132,6 +135,7 @@ function Components() {
         <button onClick={importFile}>{t('가져오기')}</button>
         <button disabled={!comps.length} onClick={() => download(new Blob([JSON.stringify(comps, null, 1)], { type: 'application/json' }), 'labelloom-components.json')}>{t('내보내기')}</button>
       </div>
+      {comps.length > 0 && <p className="muted small">{t(KEEP_NOTE)}</p>}
     </Section>
   );
 }
@@ -194,6 +198,7 @@ function PaperPanel() {
           <button onClick={importPresets}>{t('프리셋 가져오기')}</button>
           <button disabled={!userPresets.length} onClick={() => download(new Blob([JSON.stringify(userPresets, null, 1)], { type: 'application/json' }), 'labelloom-presets.json')}>{t('내보내기')}</button>
         </div>
+        {userPresets.length > 0 && <p className="muted small">{t(KEEP_NOTE)}</p>}
       </Section>
       <Section title={t('크기')} actions={<Seg value={unit} onChange={setUnit} options={[{ value: 'mm', label: 'mm' }, { value: 'in', label: 'in' }]} />}>
         <Row label={t('이름')}><input type="text" value={tx(paper.name)} onChange={(e) => up({ name: e.target.value })} /></Row>
